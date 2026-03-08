@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>正在開啟投稿頁面...</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background: #f4f6f8; color: #333; text-align: center; }
+        .loader { border: 4px solid #f3f3f3; border-top: 4px solid #3498db; border-radius: 50%; width: 30px; height: 30px; animation: spin 2s linear infinite; margin: 0 auto 20px; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .btn { display: inline-block; margin-top: 20px; padding: 12px 24px; background: #0056b3; color: white; text-decoration: none; border-radius: 6px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div>
+        <div class="loader"></div>
+        <p>正在為您安全跳轉至投稿系統...</p>
+        <p style="font-size: 12px; color: #666;">如未自動跳轉，請點擊下方按鈕</p>
+        <a id="link" href="你的_APPS_SCRIPT_連結" class="btn">立即前往</a>
+    </div>
+
+    <script>
+        // 將這裡替換成你最後部署的 /exec 連結
+        const targetUrl = "https://script.google.com/macros/s/AKfycbxJXXavD6P-Pad_sKX-93i_1UMyWGNMxcSM_s2oEpjmHwtvExcUj4xWHYQMUWwSYt5NZQ/exec"; 
+
+        function redirectToBrowser() {
+            const ua = navigator.userAgent || navigator.vendor || window.opera;
+            const isInstagram = ua.indexOf('Instagram') > -1;
+            const isFacebook = ua.indexOf('FBAN') > -1 || ua.indexOf('FBAV') > -1;
+
+            if (isInstagram || isFacebook) {
+                // 嘗試針對 Android 的強制跳出 scheme
+                if (ua.toLowerCase().indexOf("android") > -1) {
+                    window.location.href = "intent://" + targetUrl.replace(/^https?:\/\//, "") + "#Intent;scheme=https;package=com.android.chrome;end";
+                } else {
+                    // iOS 無法強制跳出，但顯示按鈕讓使用者點擊是最安全的
+                    window.location.href = targetUrl;
+                }
+            } else {
+                // 一般瀏覽器直接跳轉
+                window.location.href = targetUrl;
+            }
+        }
+
+        // 頁面載入後立即執行
+        window.onload = redirectToBrowser;
+    </script>
+</body>
+</html>
